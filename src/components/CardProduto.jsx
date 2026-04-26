@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   BotaoCarrinho,
   CardContainer,
@@ -6,11 +7,17 @@ import {
 } from './CardProduto.styles'
 
 function CardProduto({ nome, preco, adicionado }) {
+  const [itemAdicionado, setItemAdicionado] = useState(adicionado)
+
+  const alternarCarrinho = () => {
+    setItemAdicionado((estadoAtual) => !estadoAtual)
+  }
+
   return (
     <CardContainer>
       <NomeProduto>{nome}</NomeProduto>
       <PrecoProduto>{preco}</PrecoProduto>
-      <BotaoCarrinho adicionado={adicionado}>
+      <BotaoCarrinho adicionado={itemAdicionado} onClick={alternarCarrinho}>
         Adicionar ao carrinho
       </BotaoCarrinho>
     </CardContainer>
